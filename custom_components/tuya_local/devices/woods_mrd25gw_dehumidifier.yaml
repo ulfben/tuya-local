@@ -20,23 +20,34 @@ entities:
       - id: 3
         name: humidity
         type: string
+        range:
+          min: 35
+          max: 70
         mapping:
           - dps_val: "35"
             value: 35
+            step: 5
           - dps_val: "40"
             value: 40
+            step: 5
           - dps_val: "45"
             value: 45
+            step: 5
           - dps_val: "50"
             value: 50
+            step: 5
           - dps_val: "55"
             value: 55
+            step: 5
           - dps_val: "60"
             value: 60
+            step: 5
           - dps_val: "65"
             value: 65
+            step: 5
           - dps_val: "70"
             value: 70
+            step: 5
       - id: 5
         name: mode
         type: string
