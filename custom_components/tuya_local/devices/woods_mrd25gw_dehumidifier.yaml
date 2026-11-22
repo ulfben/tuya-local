@@ -3,12 +3,16 @@ products:
   - id: mgg4xziqqrzuozwv
     manufacturer: Woods
     model: MRD25GW
+  - id: mhrqkgkbz7nnmdxq
+    manufacturer: Woods
+    model: MRD25GW
   - id: g5nx6i7qxfale9t7
     manufacturer: Woods
     model: MRD20GW
 entities:
   - entity: humidifier
     class: dehumidifier
+    translation_only_key: extended
     dps:
       - id: 1
         name: switch
@@ -17,38 +21,50 @@ entities:
         name: humidity
         type: string
         mapping:
+          - dps_val: "35"
+            value: 35
           - dps_val: "40"
             value: 40
+          - dps_val: "45"
+            value: 45
           - dps_val: "50"
             value: 50
+          - dps_val: "55"
+            value: 55
           - dps_val: "60"
             value: 60
+          - dps_val: "65"
+            value: 65
           - dps_val: "70"
             value: 70
-      # Fan speed as mode (Low/High)
-      - id: 4
+      - id: 5
         name: mode
+        type: string
+        optional: true
+        mapping:
+          - dps_val: manual
+            value: normal
+          - dps_val: dry
+            value: laundry
+      - id: 6
+        name: current_humidity
+        type: integer
+  - entity: fan
+    dps:
+      - id: 1
+        name: switch
+        type: boolean
+      - id: 4
+        name: speed
         type: string
         mapping:
           - dps_val: low
-            value: eco
+            value: 50
           - dps_val: high
-            value: boost
-      # Current humidity measurement
-      - id: 6
-        name: sensor
-        type: integer
-
-  # Swing flap
-  - entity: switch
-    name: Swing
-    icon: "mdi:unfold-more-horizontal"
-    dps:
+            value: 100
       - id: 8
-        name: switch
+        name: oscillate
         type: boolean
-
-  # Child lock
   - entity: lock
     translation_key: child_lock
     category: config
@@ -56,8 +72,6 @@ entities:
       - id: 16
         name: lock
         type: boolean
-
-  # Fault / Tank / Error indicator (true if any bit set)
   - entity: binary_sensor
     translation_key: tank_full
     dps:
@@ -69,6 +83,17 @@ entities:
             value: true
           - value: false
   - entity: binary_sensor
+    translation_key: defrost
+    category: diagnostic
+    dps:
+      - id: 19
+        type: bitfield
+        name: sensor
+        mapping:
+          - dps_val: 8
+            value: true
+          - value: false
+  - entity: binary_sensor
     class: problem
     category: diagnostic
     dps:
@@ -77,6 +102,8 @@ entities:
         type: bitfield
         mapping:
           - dps_val: 0
+            value: false
+          - dps_val: 8
             value: false
           - dps_val: 16
             value: false
