@@ -1003,6 +1003,7 @@ of device.
 - HDMI sync light
 - HDMI TV ambient lighting 65
 - Hombli CCT 2024 Christmas lights
+- Hombli RGB Christmas lights
 - iHD001 LED controller
 - Ion LED WiFi dimmer
 - iSparkle Curtain Micro Lights

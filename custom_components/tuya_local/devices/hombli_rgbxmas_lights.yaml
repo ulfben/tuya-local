@@ -1,0 +1,415 @@
+name: RGB Christmas lights
+products:
+  - id: 7ra0o0xtfcvxk4yq
+    manufacturer: Hombli
+    model: Smart Christmas Light RGB
+entities:
+  - entity: light
+    icon: "mdi:string-lights"
+    dps:
+      - id: 20
+        type: boolean
+        name: switch
+      - id: 21
+        type: string
+        name: color_mode
+        mapping:
+          - dps_val: colour
+            value: hs
+          - dps_val: scene
+            value: Scene
+          - dps_val: music
+            value: Music
+      - id: 24
+        type: hex
+        name: rgbhsv
+        format:
+          - name: h
+            bytes: 2
+            range:
+              min: 0
+              max: 360
+          - name: s
+            bytes: 2
+            range:
+              min: 0
+              max: 1000
+          - name: v
+            bytes: 2
+            range:
+              min: 0
+              max: 1000
+  - entity: select
+    translation_key: scene
+    dps:
+      - id: 25
+        type: string
+        name: option
+        mapping:
+          - dps_val: "0006"
+            value: "Rainbow Cascade"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Rainbow Cascade"
+          - dps_val: "0007"
+            value: "Disco dance"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Disco dance"
+          - dps_val: "0009"
+            value: "Spectrum Sparkle"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Spectrum Sparkle"
+          - dps_val: "0015"
+            value: "National holiday"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "National holiday"
+          - dps_val: "0017"
+            value: "Valentine day"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Valentine day"
+          - dps_val: "0022"
+            value: "Festive Fireworks"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Festive Fireworks"
+          - dps_val: "0023"
+            value: "Dreamland"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Dreamland"
+          - dps_val: "0024"
+            value: "Coral Reef"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Coral Reef"
+          - dps_val: "0026"
+            value: "Polka dots"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Polka dots"
+          - dps_val: "0028"
+            value: "Aurora Borealis"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Aurora Borealis"
+          - dps_val: "0034"
+            value: "Celestial Symphony"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Celestial Symphony"
+          - dps_val: "0040"
+            value: "Water fountain"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Water fountain"
+          - dps_val: "0046"
+            value: "Candle Light"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Candle Light"
+          - dps_val: "0049"
+            value: "Cupid's flight"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Cupid's flight"
+          - dps_val: "0057"
+            value: "Shiny pearls"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Shiny pearls"
+          - dps_val: "0002"
+            value: "Winter Whirlwind"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Winter Whirlwind"
+          - dps_val: "0005"
+            value: "Festival of Lights"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Festival of Lights"
+          - dps_val: "0008"
+            value: "Harmonic Hues"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Harmonic Hues"
+          - dps_val: "0011"
+            value: "Electric blip"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Electric blip"
+          - dps_val: "0014"
+            value: "Confetti party"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Confetti party"
+          - dps_val: "0016"
+            value: "Swedish Rave"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Swedish Rave"
+          - dps_val: "0025"
+            value: "Mixed signals"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Mixed signals"
+          - dps_val: "0029"
+            value: "Radiant Rhapsody"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Radiant Rhapsody"
+          - dps_val: "0051"
+            value: "Prismatic Play"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Prismatic Play"
+          - dps_val: "0003"
+            value: "Valentine's favorite"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Valentine's favorite"
+          - dps_val: "0004"
+            value: "Crazy Colors"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Crazy Colors"
+          - dps_val: "0021"
+            value: "Color flash"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Color flash"
+          - dps_val: "0037"
+            value: "Strobe"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Strobe"
+          - dps_val: "0055"
+            value: "Cosmic Pulse"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Cosmic Pulse"
+          - dps_val: "0056"
+            value: "Fire truck"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Fire truck"
+          - dps_val: "0012"
+            value: "Electric sparks"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Electric sparks"
+          - dps_val: "0018"
+            value: "Santa's party"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Santa's party"
+          - dps_val: "0019"
+            value: "Santa's little helpers"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Santa's little helpers"
+          - dps_val: "0035"
+            value: "Polar Express"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Polar Express"
+          - dps_val: "0038"
+            value: "Christmas Carol"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Christmas Carol"
+          - dps_val: "0039"
+            value: "Reindeer Run"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Reindeer Run"
+          - dps_val: "0043"
+            value: "Red white and blue"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Red white and blue"
+          - dps_val: "0044"
+            value: "Dazzling Santa"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Dazzling Santa"
+          - dps_val: "0045"
+            value: "Crushed ice"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Crushed ice"
+          - dps_val: "0050"
+            value: "Mistletoe Magic"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Mistletoe Magic"
+          - dps_val: "0054"
+            value: "Icicle Illusion"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Icicle Illusion"
+          - dps_val: "0058"
+            value: "Starry night"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Starry night"
+          - dps_val: "0020"
+            value: "Soul pulse"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Soul pulse"
+          - dps_val: "0031"
+            value: "Nordic pulse"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Nordic pulse"
+          - dps_val: "0036"
+            value: "Fire storm"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Fire storm"
+          - dps_val: "0041"
+            value: "Ocean Breeze"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Ocean Breeze"
+          - dps_val: "0052"
+            value: "Snowy grasslands"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Snowy grasslands"
+          - dps_val: "0010"
+            value: "Police siren"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Police siren"
+          - dps_val: "0013"
+            value: "The hulk"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "The hulk"
+          - dps_val: "0027"
+            value: "Vibrant Vortex"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Vibrant Vortex"
+          - dps_val: "0030"
+            value: "Glowing lanterns"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Glowing lanterns"
+          - dps_val: "0032"
+            value: "Cherry wave"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Cherry wave"
+          - dps_val: "0033"
+            value: "Dragon dance"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Dragon dance"
+          - dps_val: "0042"
+            value: "Strawberry disco"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Strawberry disco"
+          - dps_val: "0047"
+            value: "Space alien"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Space alien"
+          - dps_val: "0048"
+            value: "Mistery Mix"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Mistery Mix"
+          - dps_val: "0053"
+            value: "Luminous Lagoon"
+            constraint: work_mode
+            conditions:
+              - dps_val: scene
+                value: "Luminous Lagoon"
+      - id: 21
+        type: string
+        name: work_mode
+  - entity: number
+    name: Scene speed
+    icon: "mdi:speedometer"
+    category: config
+    dps:
+      - id: 103
+        type: integer
+        name: value
+        range:
+          min: 1
+          max: 100
+  - entity: number
+    name: Scene brightness
+    icon: "mdi:brightness-6"
+    category: config
+    dps:
+      - id: 105
+        type: integer
+        name: value
+        range:
+          min: 1
+          max: 100
